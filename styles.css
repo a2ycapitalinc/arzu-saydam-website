@@ -447,6 +447,21 @@ html.lang-en .wax-tr { order: 2; }
   display: flex; align-items: center; justify-content: center;
 }
 .lightbox-photo { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; background: transparent; }
+.lightbox.is-wide {
+  width: min(1120px, calc(100vw - 2rem));
+}
+.lightbox.is-wide .lightbox-panel {
+  grid-template-columns: 1fr;
+}
+.lightbox.is-wide .lightbox-visual {
+  min-height: 0;
+  background: #1c1b19;
+}
+.lightbox.is-wide .lightbox-photo {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+}
 .art-list { display: flex; flex-direction: column; gap: 3.5rem; max-width: 820px; margin: 0 auto; }
 .art-figure { margin: 0 0 1rem; }
 .art-open {
