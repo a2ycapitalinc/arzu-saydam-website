@@ -64,6 +64,26 @@ try{if(localStorage.getItem('lang')==='en'){document.documentElement.classList.a
     </div>
 
     <div class="art-list" id="gallery">
+      <article class="art-work art-wide" id="the-quiet-song-of-embers">
+        <figure class="art-figure">
+          <button type="button" class="art-open" data-art-open aria-label="The Quiet Song of Embers">
+            <picture>
+              <source srcset="assets/art/the-quiet-song-of-embers.webp?v=1" type="image/webp">
+              <img src="assets/art/the-quiet-song-of-embers.png?v=1" alt="The Quiet Song of Embers, four encaustic panels" width="1640" height="422">
+            </picture>
+          </button>
+        </figure>
+        <h3><span data-lang="tr">Közlerin Sessiz Şarkısı</span><span data-lang="en">The Quiet Song of Embers</span></h3>
+        <p class="edition"><span data-lang="tr">Ankostik · dört panel</span><span data-lang="en">Encaustic · four panels</span></p>
+        <div class="art-copy">
+          <p><span data-lang="tr">Dört küçük resim; her birinin kendine özgü bir sesi var.</span><span data-lang="en">Four small paintings, each with its own voice.</span></p>
+          <p><span data-lang="tr">Közlerin Sessiz Şarkısı, parıldayan turuncu, derin mavi ve altını dört ankostik panelde bir araya getiriyor.</span><span data-lang="en">The Quiet Song of Embers brings together glowing orange, deep blue and gold across four encaustic panels.</span></p>
+          <p><span data-lang="tr">Üstlerindeki kabarık, pürüzlü dokular ile altlarındaki daha yumuşak renk arasındaki karşıtlık beni çekiyor. Bana sıcaklığını koruyan közleri hatırlatıyorlar; yüzeyin altında hâlâ kıpırdayan bir şey var gibi.</span><span data-lang="en">I’m drawn to the contrast between the raised, craggy textures along the tops and the softer colour beneath them. They remind me of embers holding their warmth, with something still stirring below the surface.</span></p>
+          <p><span data-lang="tr">Dördünü bir arada görünce onlara bakışım değişti. Gözüm birinden diğerine geçiyor, bir rengi ya da bir biçimi izliyor; her biri üzerinde çalışırken fark etmediğim bağları keşfediyorum.</span><span data-lang="en">Seeing the four together changed how I looked at them. My eye moves from one to the next, following a colour or a shape, discovering connections I hadn’t noticed while working on each piece.</span></p>
+          <p><span data-lang="tr">Bu keşif, beni balmumuna geri getiren şeylerden biri.</span><span data-lang="en">That discovery is part of what keeps bringing me back to wax.</span></p>
+        </div>
+      </article>
+
       <article class="art-work" id="lavender-sunset">
         <figure class="art-figure">
           <button type="button" class="art-open" data-art-open aria-label="Lavender Sunset">
@@ -184,10 +204,13 @@ try{if(localStorage.getItem('lang')==='en'){document.documentElement.classList.a
   document.querySelectorAll('[data-art-open]').forEach(function (open) {
     open.addEventListener('click', function () {
       var article = open.closest('.art-work');
-      var heading = article && article.querySelector('h3');
-      openFrom(open.querySelector('img'), heading ? heading.textContent : open.getAttribute('aria-label'));
+      dialog.classList.toggle('is-wide', !!(article && article.classList.contains('art-wide')));
+      var lang = document.documentElement.classList.contains('lang-en') ? 'en' : 'tr';
+      var heading = article && (article.querySelector('h3 [data-lang="' + lang + '"]') || article.querySelector('h3'));
+      openFrom(open.querySelector('img'), heading ? heading.textContent.trim() : open.getAttribute('aria-label'));
     });
   });
+  dialog.addEventListener('close', function () { dialog.classList.remove('is-wide'); });
 
   document.getElementById('lightbox-close').addEventListener('click', function () {
     dialog.close();
